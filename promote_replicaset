@@ -1,0 +1,32 @@
+##### check index, priority #####
+Mongo-Gen-Rep [primary] admin> rs.conf().members.forEach((m, index) => {
+  print(`Index: ${index} | _id: ${m._id} | Host: ${m.host} | Priority: ${m.priority}`);
+});
+Index: 0 | _id: 1 | Host: 10.x.32.12:27017 | Priority: 2
+Index: 1 | _id: 2 | Host: 10.x.32.13:27017 | Priority: 1
+Index: 2 | _id: 3 | Host: 10.x.32.11:27017 | Priority: 3      # current primary
+
+#### set priorty cho IP 11 (index 2) ######
+Mongo-Gen-Rep [primary] admin> cfg = rs.conf();
+Mongo-Gen-Rep [primary] admin> cfg.members[2].priority =1;
+1
+Mongo-Gen-Rep [primary] admin> rs.reconfig(cfg);
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1796953099, i: 27 }),
+    signature: {
+      hash: Binary.createFromBase64('9ffFx945amhGpL38sM0JrZVGL2E=', 0),
+      keyId: Long('7678122230584180739')
+    }
+  },
+  operationTime: Timestamp({ t: 1796953099, i: 27 })
+}
+
+## re-check status ##
+Mongo-Gen-Rep [primary] admin> rs.conf().members.forEach((m, index) => {
+|   print(`Index: ${index} | _id: ${m._id} | Host: ${m.host} | Priority: ${m.priority}`);
+| });
+Index: 0 | _id: 1 | Host: 10.x.32.12:27017 | Priority: 2      # current primary
+Index: 1 | _id: 2 | Host: 10.x.32.13:27017 | Priority: 1
+Index: 2 | _id: 3 | Host: 10.x.32.11:27017 | Priority: 1
