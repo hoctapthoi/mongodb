@@ -25,8 +25,8 @@ Mongo-Gen-Rep [primary] admin> rs.reconfig(cfg);
 
 ## re-check status ##
 Mongo-Gen-Rep [primary] admin> rs.conf().members.forEach((m, index) => {
-|   print(`Index: ${index} | _id: ${m._id} | Host: ${m.host} | Priority: ${m.priority}`);
-| });
+   print(`Index: ${index} | _id: ${m._id} | Host: ${m.host} | Priority: ${m.priority}`);
+ });
 Index: 0 | _id: 1 | Host: 10.x.32.12:27017 | Priority: 2      # current primary
 Index: 1 | _id: 2 | Host: 10.x.32.13:27017 | Priority: 1
 Index: 2 | _id: 3 | Host: 10.x.32.11:27017 | Priority: 1
